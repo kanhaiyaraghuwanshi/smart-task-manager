@@ -3,8 +3,9 @@ import Task from "../models/Task.js";
 
 export const getTasks = async (req, res) => {
     try {
-        const tasks = (await Task.find({ user: req.user._id }))
-            .sort({ createdAt: -1 }).lean();
+        const tasks = await Task.find({ user: req.user._id }).
+        sort({createdAt: -1}).lean();
+            
 
         return res.status(200).json({
             success: true,
