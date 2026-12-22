@@ -78,30 +78,31 @@ export const updateTask = async (req, res) => {
         if (!task) {
             return res.status(404).json({
                 success: false,
-                message: 'Task not found.'
+                message: 'Task not found.',
             });
+        } 
 
-            if (task.user.toString() !== req.user._id.toString()) {
-                return res.status(403).json({
-                    success: false,
-                    message: 'Not authorized to modify this task.'
-                });
-            }
-
-            const allowedUpdates = ['title', 'description', 'priority', 'status', 'dueDate'];
-            allowedUpdates.forEach((field) => {
-                if (req.body[field] !== undefined) {
-                    task[field] = req.body[field]
-                }
-            });
-
-            const updatedTask = await task.save();
-
-            return res.status(200).json({
-                success: true,
-                message: 'Task updated successfully.'
+        if (task.user.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                success: false,
+                message: 'Not authorized to modify this task.',
             });
         }
+
+        const allowedUpdates = ['title', 'description', 'priority', 'status', 'dueDate'];
+        allowedUpdates.forEach((field) => {
+            if (req.body[field] !== undefined) {
+                task[field] = req.body[field];
+            }
+        });
+
+        const updatedTask = await task.save();
+
+        return res.status(200).json({
+            success: true,
+            message: 'Task updated successfully.',
+            task: updatedTask, // <-- Ye missing tha
+        });
     } catch (error) {
         console.error('Error updating task:', error);
         if (error.name === 'ValidationError') {
@@ -115,7 +116,7 @@ export const updateTask = async (req, res) => {
             message: 'Failed to update task.',
         });
     }
-}
+};
 
 export const deleteTask = async (req, res) => {
     try {
@@ -124,7 +125,7 @@ export const deleteTask = async (req, res) => {
         if (!mongoose.Types.ObjectId.isValid(id)) {
             return res.status(400).json({
                 success: false,
-                message: 'Invalid task ID format.'
+                message: 'Invalid task ID format.',
             });
         }
 
@@ -132,14 +133,14 @@ export const deleteTask = async (req, res) => {
         if (!task) {
             return res.status(404).json({
                 success: false,
-                message: 'Task not found.'
+                message: 'Task not found.',
             });
         }
 
         if (task.user.toString() !== req.user._id.toString()) {
             return res.status(403).json({
                 success: false,
-                message: 'Not authorized to delete this task.'
+                message: 'Not authorized to delete this task.',
             });
         }
 
@@ -148,7 +149,7 @@ export const deleteTask = async (req, res) => {
         return res.status(200).json({
             success: true,
             message: 'Task deleted successfully.',
-            deleteId: id,
+            deletedId: id, 
         });
     } catch (error) {
         console.error('Error deleting task:', error);

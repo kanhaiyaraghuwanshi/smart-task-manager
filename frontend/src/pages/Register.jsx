@@ -45,7 +45,7 @@ const Register = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-indigo-500"
-              placeholder="Kanhaiya Raghuwanshi"
+              placeholder="Your name"
             />
           </div>
 
