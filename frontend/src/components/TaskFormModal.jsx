@@ -63,7 +63,7 @@ const TaskFormModal = ({ isOpen, onClose, onSubmit, initialTask, loading }) => {
               maxLength={120}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g., Prepare MERN internship resume"
+              placeholder="e.g.,Code.."
               className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-100 focus:outline-none focus:border-indigo-500"
             />
           </div>

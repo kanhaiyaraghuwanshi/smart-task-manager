@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { registerUser, clearAuthError } from "../store/slices/authSlice.js";
+import toast from 'react-hot-toast';
 
 const Register = () => {
   const [name, setName] = useState('');
@@ -17,9 +18,14 @@ const Register = () => {
     return () => dispatch(clearAuthError());
   }, [user, navigate, dispatch]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    dispatch(registerUser({ name, email, password }));
+    try {
+      await dispatch(registerUser({ name, email, password })).unwrap();
+      toast.success('Account created successfully!');
+    } catch (err) {
+      toast.error(err || 'Registration failed');
+    }
   };
 
   return (

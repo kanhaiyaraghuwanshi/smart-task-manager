@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { loginUser, clearAuthError } from "../store/slices/authSlice.js";
-
+import toast from 'react-hot-toast';
 
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -18,11 +18,15 @@ const Login = () => {
         return () => dispatch(clearAuthError());
     }, [user, navigate, dispatch]);
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        dispatch(loginUser({ email, password }));
-    };
-
+    const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await dispatch(loginUser({ email, password })).unwrap();
+      toast.success('Login successful!');
+    } catch (err) {
+      toast.error(err || 'Invalid email or password');
+    }
+  };
     return (
         <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-100 px-4" >
             <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-xl">
